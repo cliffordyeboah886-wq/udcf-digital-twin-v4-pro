@@ -1,7 +1,10 @@
 # UDCF Digital Twin v4.1 PRO
-**The Yeboah Institute Research Ghana**
 
-https://doi.org/10.5281/zenodo.24885545
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885545.svg)](https://doi.org/10.5281/zenodo.24885545)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+High-Fidelity Cyber-Physical Simulation for Instrumented Pendulum Cutting. 
+Developed by Clifford Yeboah (The Yeboah Institute).
 
 ## Overview
 The **Unified Dimensionless Cutting Framework (UDCF)** Digital Twin v4.1 PRO is a high-precision physics simulation environment designed for the rigorous analysis of target material severance. This version introduces high-granularity systemic controls and shifts the geometric focus to the **Shear-Plane Cross-Section ($A$)**, allowing for more accurate modeling of macroscopic material failure.
