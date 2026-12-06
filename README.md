@@ -1,6 +1,8 @@
 # UDCF Digital Twin v4.1 PRO
 **The Yeboah Institute Research Ghana**
 
+https://doi.org/10.5281/zenodo.24885545
+
 ## Overview
 The **Unified Dimensionless Cutting Framework (UDCF)** Digital Twin v4.1 PRO is a high-precision physics simulation environment designed for the rigorous analysis of target material severance. This version introduces high-granularity systemic controls and shifts the geometric focus to the **Shear-Plane Cross-Section ($A$)**, allowing for more accurate modeling of macroscopic material failure.
 
