@@ -7,7 +7,7 @@ The **Unified Dimensionless Cutting Framework (UDCF)** Digital Twin v4.1 PRO is 
 ## Key Features
 - **Dual-Control Precision Inputs:** Synchronized slider and numeric entry for the Recovery Factor ($k_Y$), supporting values from 0.000 to 1.000 with 0.001 precision.
 - **Shear-Plane Geometry:** Updated area calculation logic ($A = L_e \cdot d$) to reflect actual shear-plane propagation.
-- **Multi-Unit Support:** Integrated unit selectors for Thickness ($d$) and Contact Length ($L_e$), allowing seamless toggling between millimeters (mm) and meters (m).
+- **Multi-Unit Support:** Integrated unit selectors (dropdowns) for Thickness ($d$) and Contact Length ($L_e$), allowing seamless toggling between millimeters (mm) and meters (m).
 - **Zero-Safety Physics Logic:** Advanced handling of zero-recovery scenarios ($k_Y = 0$) to prevent mathematical singularities in $v_{crit}$ calculations.
 - **Input Vector Visualization Matrix:** A real-time data grid displaying all active SI-converted parameters.
 - **Live Physics Render Engine:** Real-time animation of material separation and energy deficits.
@@ -17,17 +17,18 @@ The **Unified Dimensionless Cutting Framework (UDCF)** Digital Twin v4.1 PRO is 
 The simulation is governed by the refined UDCF equations:
 
 1. **Shear-Plane Area ($A$):**
-\[ A = L_e(m) \cdot d(m) \]
+$$A = L_e(m) \cdot d(m)$$
 
 2. **Impedance Factor ($\Phi$):**
-\[ \Phi = \exp[\tan(\theta_w/2) + \mu] \]
+$$\Phi = \exp[\tan(\theta_w/2) + \mu]$$
 
 3. **Separation Index ($\eta$):**
-\[ \eta = k_Y \left[ \frac{mv^2}{2d\tau_{ult}A\Phi} \right] \]
+$$\eta = k_Y \left[ \frac{mv^2}{2d\tau_{ult}A\Phi} \right]$$
 
 4. **Critical Velocity ($v_{crit}$):**
-\[ v_{crit} = \sqrt{ \frac{2d\tau_{ult}A\Phi}{m \cdot k_Y} } \]
-*Note: If \( k_Y = 0 \), \( v_{crit} \) is identified as infinite (∞).*
+$$v_{crit} = \sqrt{ \frac{2d\tau_{ult}A\Phi}{m \cdot k_Y} }$$
+
+*Note: If systemic recovery is absent ($k_Y = 0$), the critical velocity ($v_{crit}$) is mathematically identified as infinite ($\infty$).*
 
 ## Installation
 No installation is required. Open `index.html` in any modern web browser.
