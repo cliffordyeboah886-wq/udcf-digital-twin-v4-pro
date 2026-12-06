@@ -28,7 +28,7 @@ $$\eta = k_Y \left[ \frac{mv^2}{2d\tau_{ult}A\Phi} \right]$$
 4. **Critical Velocity ($v_{crit}$):**
 $$v_{crit} = \sqrt{ \frac{2d\tau_{ult}A\Phi}{m \cdot k_Y} }$$
 
-*Note: If systemic recovery is absent ($k_Y = 0$), the critical velocity ($v_{crit}$) is mathematically identified as infinite ($\infty$).*
+*Note: If systemic recovery is absent (\(k_Y = 0\)), the critical velocity (\(v_{crit}\)) is mathematically identified as infinite (\(\infty\)).*
 
 ## Installation
 No installation is required. Open `index.html` in any modern web browser.
