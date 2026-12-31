@@ -1,45 +1,32 @@
-# UDCF v4.1 PRO: User Guide & Manual
+# UDCF Digital Twin v4.2 PRO: User Guide
 
-## 1. Systemic & Kinematic Setup
+## 1. Start
 
-Configure the systemic environment using the top-left panel:
+Open the HTML file in a web browser (internet needed on first use). The tool opens on scenario A2 of the manuscript (0.5 kg at 3.5 m/s, dermis, d = 2 mm, L_e = 20 mm), where η = 1.16. Use **Reset** to return to it.
 
-*   **Recovery Factor ($k_Y$):** This represents the efficiency of energy transfer. 
-    *   **Slider:** Use for rapid qualitative exploration.
-    *   **Numeric Input:** Type exact values (e.g., `0.340`) for quantitative research.
-    *   **Range:** 0.000 (Total energy loss) to 1.000 (Perfect elastic recovery).
-*   **Kinematics:** Input the **Mass** (kg) and **Velocity** (m/s) of the tool.
+## 2. Inputs
 
-## 2. Tool & Edge Geometry
+- **Measured scenario (Table 2)** and **Material:** fill the inputs from the manuscript. You may edit any value afterwards.
+- **Systemic Energy Recovery Factor (k_Y):** the fraction of the available energy that reaches the shear plane, at most 1. Use the slider to explore and the number box for exact values (for example 0.076). k_Y is bracketed by the measurements, not calibrated; the note under the material list gives the bracket.
+- **Mass** (kg) and **speed** (m/s) of the tool at impact.
+- **Thickness d** and **contact length L_e:** choose mm or m. The shear-plane cross-section is A = L_e · d.
+- **Shear strength τ_ult:** in pascals (oak 1.2e7, dermis 2.5e6, mild steel 3e8).
+- **Impedance refinement Φ:** off by default (Φ = 1, the validated criterion). When switched on, the wedge-angle and friction sliders set Φ = exp[tan(θ_w/2) + μ]. This is a proposal that has not been tested against measurements.
+- **Manual overrides:** a value of A or Φ that you enter replaces the calculated one.
 
-Define the physical characteristics of the cutting interface:
+## 3. Reading the results
 
-*   **Thickness ($d$) & Contact Length ($L_e$):** Use the **dropdown menus** to select **mm** or **m**. The system automatically converts these to SI units for the calculation of the **Shear-Plane Cross-Section ($A$)**.
-*   **Wedge Angle ($\theta_w$):** Adjust the slider to define the tool's sharpness profile.
-*   **Friction ($\mu$):** Define the coefficient of friction between the tool and target.
-*   **Manual Overrides:** If you have pre-calculated values for **Impedance ($\Phi$)** or **Area ($A$)** from external sensors, enter them here to bypass the internal geometric engine.
+- **Separation index η:** η = k_Y · Π_E. η ≥ 1 is necessary, not sufficient, for severance.
+- **Π_E:** kinetic energy divided by the work scale. If Π_E < 1, severance is impossible whatever k_Y.
+- **v_nec:** the speed at which Π_E = 1. **v_crit:** the speed at which η = 1. **Speed for η = 1.20:** the set-point of the control illustration in the manuscript.
+- **Status:** Π_E < 1 (impossible); η < 1 (no severance predicted); 1 ≤ η < 1.16 (inside the input-noise margin); η ≥ 1.16 (severance predicted). The 1.16 margin covers input noise only.
+- **SI Vector Analysis:** three normalised bars (kinetic, geometric, systemic) for orientation only.
+- **Input Vector Visualisation Matrix:** the values the calculation uses after unit conversion.
 
-## 3. Running the Simulation
+## 4. Run Simulation
 
-1.  Click **RUN SIMULATION** in the top right.
-2.  The **Live Physics Render Engine** will execute the kinematic event.
-3.  **Green Overlay / Split Animation:** Successful severance achieved ($\eta \ge 1$).
-4.  **Red Overlay / Tool Stalls:** Insufficient energy ($\eta < 1$).
+The animation shows the model's prediction. It is not a measurement. Severance is drawn when η ≥ 1.16. Between 1 and 1.16 the tool stalls and says the result is inside the noise margin.
 
-## 4. Interpreting Results
+## 5. Export
 
-*   **Separation Index ($\eta$):** The primary indicator of success. Values $\ge 1.0$ indicate sufficient energy to overcome the work scale of the material.
-*   **Critical Velocity ($v_{crit}$):** The minimum velocity required to achieve severance given the current mass and geometry.
-*   **SI Vector Analysis:** 
-    *   **Kinematic ($E_k$):** Available energy vector.
-    *   **Geometric ($\Phi^{-1}$):** Efficiency of the tool shape.
-    *   **Systemic ($k_Y$):** Efficiency of the recovery.
-*   **Visualization Matrix:** Located at the bottom of the center column, this matrix shows exactly what values the "math engine" is seeing after unit conversions.
-
-## 5. Data Management & Export
-
-For empirical logging, click **EXPORT RESEARCH DATA**. This generates a CSV file containing:
-*   High-precision input parameters.
-*   Calculated Impedance and Area.
-*   Final Separation Index and Critical Velocity.
-*   Timestamped metadata for lab reports.
+**Export Data** writes a CSV with the inputs, Φ, Π_E, η, v_nec, v_crit, the η = 1.20 speed, the work scale and a time stamp.
