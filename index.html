@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UDCF Digital Twin v4.1 PRO - Precision Input Update</title>
+    <title>UDCF Digital Twin v4.2 PRO</title>
     <!-- Libraries -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Library versions are pinned so that the archived tool behaves the same in future. -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
@@ -20,6 +20,10 @@
             color: #e2e8f0;
             overflow-x: hidden;
         }
+
+        /* Maths must never be upper-cased (eta would become H). */
+        mjx-container, mjx-container * { text-transform: none !important; }
+        .keep-case { text-transform: none !important; }
 
         .mono { font-family: 'JetBrains Mono', monospace; }
         input[type="range"] { accent-color: #3b82f6; }
@@ -73,9 +77,9 @@
     <header class="max-w-[1600px] mx-auto mb-4 flex justify-between items-start border-b border-slate-800 pb-2">
         <div>
             <h1 class="text-xl font-extrabold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent leading-none">
-                UDCF DIGITAL TWIN <span class="text-slate-500 font-light text-sm ml-1">v4.1 PRO</span>
+                UDCF DIGITAL TWIN <span class="text-slate-500 font-light text-sm ml-1">v4.2 PRO</span>
             </h1>
-            <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">The Yeboah Institute Research Ghana • Precision Input Framework</p>
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">The Yeboah Institute Research Ghana • Impedance refinement is optional and not validated</p>
         </div>
         <div class="flex gap-2">
             <button onclick="resetInputs()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded flex items-center gap-2 transition-all">
@@ -97,19 +101,30 @@
                 </h2>
                 <div class="grid grid-cols-2 gap-3">
                     <div class="col-span-2">
+                        <label class="text-[10px] text-slate-400 block mb-1">Measured scenario (Table 2)</label>
+                        <select id="preset-scenario" onchange="applyScenario()" class="unit-select w-full" style="font-size:10px;padding:4px">
+                            <option value="">Select a scenario</option>
+                        </select>
+                        <label class="text-[10px] text-slate-400 block mt-2 mb-1">Material (sets \(\tau_{ult}\) and \(k_Y\))</label>
+                        <select id="preset-material" onchange="applyMaterial()" class="unit-select w-full" style="font-size:10px;padding:4px">
+                            <option value="custom">Custom values</option>
+                        </select>
+                        <p id="material-note" class="text-[8px] text-slate-500 mt-1 italic"></p>
+                    </div>
+                    <div class="col-span-2">
                         <div class="flex justify-between items-center mb-1">
-                            <label class="text-[10px] text-slate-400 block">Recovery Factor \( (k_Y) \)</label>
-                            <input type="number" id="ky-num" min="0" max="1" step="0.001" value="0.950" oninput="syncKy('num')" class="w-16 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-[10px] text-blue-300 outline-none focus:border-blue-500 text-right font-bold">
+                            <label class="text-[10px] text-slate-400 block">Systemic Energy Recovery Factor \( (k_Y) \)</label>
+                            <input type="number" id="ky-num" min="0" max="1" step="0.001" value="0.076" oninput="syncKy('num')" class="w-16 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-[10px] text-blue-300 outline-none focus:border-blue-500 text-right font-bold">
                         </div>
-                        <input type="range" id="ky-slider" min="0" max="1" step="0.001" value="0.950" oninput="syncKy('slider')" class="w-full h-1">
+                        <input type="range" id="ky-slider" min="0" max="1" step="0.001" value="0.076" oninput="syncKy('slider')" class="w-full h-1">
                     </div>
                     <div>
                         <label class="text-[10px] text-slate-400 block">Mass (kg)</label>
-                        <input type="number" id="mass" value="1.5" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-blue-500">
+                        <input type="number" id="mass" value="0.5" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="text-[10px] text-slate-400 block">Velocity (m/s)</label>
-                        <input type="number" id="velocity" value="4.6" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-blue-500">
+                        <input type="number" id="velocity" value="3.5" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-blue-500">
                     </div>
                 </div>
             </section>
@@ -127,7 +142,7 @@
                                 <option value="mm" selected>mm</option>
                             </select>
                         </div>
-                        <input type="number" id="thickness" value="5" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-emerald-500">
+                        <input type="number" id="thickness" value="2" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-emerald-500">
                     </div>
                     <div>
                         <div class="flex justify-between items-center mb-1">
@@ -138,6 +153,13 @@
                             </select>
                         </div>
                         <input type="number" id="contactLength" value="20" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-emerald-500">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="text-[10px] text-slate-300 flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="usePhi" onchange="update(true)">
+                            Apply the impedance refinement \( \Phi \) (proposed, not validated)
+                        </label>
+                        <p class="text-[8px] text-slate-500 mt-1 italic">Off: \( \Phi = 1 \), the criterion validated in the manuscript. The wedge and friction sliders act only when this is on.</p>
                     </div>
                     <div class="col-span-2">
                         <label class="text-[10px] text-slate-400 block mb-1">Wedge Angle \( (\theta_w) \): <span id="val-wedge" class="text-emerald-300">20°</span></label>
@@ -155,7 +177,7 @@
                                 <input type="number" id="overridePhi" placeholder="Auto" oninput="update(false)" class="w-full bg-slate-800 border border-slate-700 rounded p-1 text-xs outline-none text-blue-400">
                             </div>
                             <div>
-                                <label class="text-[9px] text-slate-400 block">Override \( A \) (m²)</label>
+                                <label class="text-[9px] text-slate-400 block">Override \( A \) (m²; replaces \( L_e \cdot d \))</label>
                                 <input type="number" id="overrideArea" placeholder="Auto" oninput="update(false)" class="w-full bg-slate-800 border border-slate-700 rounded p-1 text-xs outline-none text-emerald-400">
                             </div>
                         </div>
@@ -170,8 +192,8 @@
                 <div class="space-y-2">
                     <div>
                         <label class="text-[10px] text-slate-400 block">Shear Strength \( (\tau_{ult}) \) [Pa]</label>
-                        <input type="number" id="toughness" value="12000000" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-orange-500">
-                        <p class="text-[8px] text-slate-500 mt-1 italic">e.g., Oak ≈ 1.2e7 Pa</p>
+                        <input type="number" id="toughness" value="2500000" oninput="update(true)" class="w-full bg-slate-900 border border-slate-700 rounded p-1 text-xs outline-none focus:border-orange-500">
+                        <p class="text-[8px] text-slate-500 mt-1 italic">In pascals. Oak 1.2e7, dermis 2.5e6, mild steel 3e8.</p>
                     </div>
                 </div>
             </section>
@@ -297,11 +319,11 @@
 
             <div class="glass-panel rounded-xl p-3 space-y-2.5">
                 <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
-                    <span class="text-[10px] text-slate-500 font-bold uppercase">Impedance \( (\Phi) \)</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">Impedance \( (\Phi) \), 1 = off</span>
                     <span id="res-phi" class="mono text-blue-400 font-bold text-xs">1.0000</span>
                 </div>
                 <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
-                    <span class="text-[10px] text-slate-500 font-bold uppercase">Critical Vel. \(v_{crit}\)</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">Critical speed \(v_{crit}\) (\(\eta = 1\))</span>
                     <span id="res-vcrit" class="mono text-orange-400 font-bold text-xs">0.00 m/s</span>
                 </div>
                 <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
@@ -309,8 +331,20 @@
                     <span id="res-area" class="mono text-emerald-400 font-bold text-xs">0.00</span>
                 </div>
                 <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
-                    <span class="text-[10px] text-slate-500 font-bold uppercase">Kinetic Energy</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">Kinetic Energy \(E_k\)</span>
                     <span id="res-energy" class="mono text-purple-400 font-bold text-xs">0.00 J</span>
+                </div>
+                <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">\(\Pi_E = E_k/W_s\)</span>
+                    <span id="res-pie" class="mono text-slate-300 font-bold text-xs">0.00</span>
+                </div>
+                <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">Necessary speed \(v_{nec}\)</span>
+                    <span id="res-vnec" class="mono text-orange-400 font-bold text-xs">0.00 m/s</span>
+                </div>
+                <div class="flex justify-between items-end border-b border-slate-800 pb-1.5">
+                    <span class="text-[10px] text-slate-500 font-bold uppercase">Speed for \(\eta = 1.20\)</span>
+                    <span id="res-vset" class="mono text-orange-400 font-bold text-xs">0.00 m/s</span>
                 </div>
                 <div class="flex justify-between items-end">
                     <span class="text-[10px] text-slate-500 font-bold uppercase">Work Scale (\(W_s\))</span>
@@ -324,13 +358,14 @@
                 </h4>
                 <div class="space-y-2 text-blue-300/80 leading-relaxed text-center py-2">
                     <div class="text-[10px]">$$A = L_e(m) \cdot d(m)$$</div>
-                    <div class="text-[10px]">$$\eta = k_Y \left[ \frac{mv^2}{2 d \tau_{ult} A \Phi} \right]$$</div>
+                    <div class="text-[10px]">$$\eta = k_Y \left[ \frac{mv^2}{2 d \tau_{ult} A \Phi} \right], \quad \Phi = 1 \text{ in the validated criterion}$$</div>
                     <div class="text-[10px]">$$v_{crit} = \sqrt{ \frac{2 d \tau_{ult} A \Phi}{m \cdot k_Y} }$$</div>
+                    <div class="text-[9px] text-slate-400 italic">\( \eta \ge 1 \) is necessary, not sufficient. \( k_Y \) is bracketed, not calibrated. The 1.16 margin covers input noise only.</div>
                 </div>
             </div>
 
             <button onclick="exportData()" class="w-full bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all border border-slate-700">
-                <i data-lucide="download" class="w-3 h-3"></i> Export Research Data
+                <i data-lucide="download" class="w-3 h-3"></i> Export Data
             </button>
         </aside>
     </div>
@@ -351,7 +386,7 @@
                 data: {
                     labels: [],
                     datasets: [{
-                        label: 'Recovered Energy (J)',
+                        label: 'kY · Ek (J)',
                         borderColor: '#3b82f6',
                         backgroundColor: 'rgba(59, 130, 246, 0.1)',
                         data: [],
@@ -402,6 +437,43 @@
             update(true);
         }
 
+        const NOISE_MARGIN = 1.16, SETPOINT = 1.20;
+        const MATERIALS = {
+            dermis:  { name: 'Dermis',          tau: 2.5e6, ky: 0.076, note: 'Measured bracket 0.0653 ≤ kY < 0.340; chosen 0.076 (not calibrated).' },
+            polymer: { name: 'Polymer',         tau: 15e6,  ky: 0.373, note: 'Upper bound only (kY < 0.888); not calibrated.' },
+            oak:     { name: 'Oak',             tau: 12e6,  ky: 0.203, note: 'Upper bound only (kY < 0.357); not calibrated.' },
+            pine:    { name: 'Pine',            tau: 7.5e6, ky: 0.213, note: 'Upper bound only (kY < 0.236); not calibrated.' },
+            steel:   { name: 'Mild steel',      tau: 300e6, ky: 0.700, note: 'τult = 300 MPa; kY = 0.700 assumed from the literature, not measured.' },
+            alloy:   { name: 'Aluminium alloy', tau: 200e6, ky: 0.650, note: 'kY = 0.650 assumed from the literature, not measured.' }
+        };
+        // Table 2: id, material, mass (kg), scenario-mean speed (m/s), d (mm); Le = 20 mm
+        const MEASURED = [['A1','dermis',0.5,1.2,2],['A5','dermis',0.1,3.43,2],['C2','polymer',2.5,2.6,5],['B1','oak',2,4.1,5],['B4','pine',1.5,4.6,5],['A2','dermis',0.5,3.5,2],['A3','dermis',1,2.5,2]];
+        const selMat = document.getElementById('preset-material'), selSc = document.getElementById('preset-scenario');
+        Object.entries(MATERIALS).forEach(([k, m]) => { const o = document.createElement('option'); o.value = k; o.textContent = `${m.name} (τult ${m.tau/1e6} MPa, kY ${m.ky})`; selMat.appendChild(o); });
+        MEASURED.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${s[0]} ${MATERIALS[s[1]].name}: ${s[2]} kg, ${s[3]} m/s, d ${s[4]} mm`; selSc.appendChild(o); });
+        function setMaterial(k) {
+            const m = MATERIALS[k];
+            document.getElementById('toughness').value = m.tau;
+            document.getElementById('ky-slider').value = m.ky; document.getElementById('ky-num').value = m.ky.toFixed(3);
+            document.getElementById('material-note').textContent = m.note;
+        }
+        function applyMaterial() {
+            const k = selMat.value;
+            if (k === 'custom') { document.getElementById('material-note').textContent = ''; return; }
+            setMaterial(k); update(true);
+        }
+        function applyScenario() {
+            if (selSc.value === '') return;
+            const s = MEASURED[Number(selSc.value)];
+            selMat.value = s[1]; setMaterial(s[1]);
+            document.getElementById('mass').value = s[2]; document.getElementById('velocity').value = s[3];
+            document.getElementById('thickness').value = s[4]; document.getElementById('unit-d').value = 'mm';
+            document.getElementById('contactLength').value = 20; document.getElementById('unit-le').value = 'mm';
+            document.getElementById('usePhi').checked = false;
+            document.getElementById('overridePhi').value = ''; document.getElementById('overrideArea').value = '';
+            update(true);
+        }
+
         function update(isAuto) {
             // Source kY from the slider (which is synced with the number input)
             const ky = parseFloat(document.getElementById('ky-slider').value);
@@ -428,10 +500,17 @@
             let area = isNaN(overrideArea) ? (Le_m * d_m) : overrideArea;
             if (area <= 0) area = 1e-15; 
 
-            let phi = isNaN(overridePhi) ? Math.exp(Math.tan((wedgeAngle * Math.PI / 180) / 2) + friction) : overridePhi;
+            const usePhi = document.getElementById('usePhi').checked;
+            let phi = 1;   // validated criterion: no impedance factor
+            if (!isNaN(overridePhi)) phi = overridePhi;
+            else if (usePhi) phi = Math.exp(Math.tan((wedgeAngle * Math.PI / 180) / 2) + friction);
+            if (!(phi > 0)) phi = 1;
             const ek = 0.5 * mass * Math.pow(velocity, 2);
             const ws = toughness * area * d_m * phi;
             const eta = ky * (ek / ws);
+            const PiE = ek / ws;
+            const vnec = Math.sqrt((2 * ws) / mass);
+            const vset = ky > 0 ? vnec * Math.sqrt(SETPOINT / ky) : Infinity;
 
             let vcrit;
             if (ky <= 0) {
@@ -443,6 +522,9 @@
             document.getElementById('eta-display').innerText = eta.toFixed(4);
             document.getElementById('res-phi').innerText = phi.toFixed(4);
             document.getElementById('res-vcrit').innerText = isFinite(vcrit) ? vcrit.toFixed(2) + ' m/s' : '∞ m/s';
+            document.getElementById('res-pie').innerText = PiE.toFixed(4);
+            document.getElementById('res-vnec').innerText = vnec.toFixed(2) + ' m/s';
+            document.getElementById('res-vset').innerText = isFinite(vset) ? vset.toFixed(2) + ' m/s' : '∞ m/s';
             document.getElementById('res-area').innerText = area.toExponential(3);
             document.getElementById('res-energy').innerText = ek.toFixed(2) + ' J';
             document.getElementById('res-ws').innerText = ws < 0.01 ? ws.toExponential(3) + ' J' : ws.toFixed(4) + ' J';
@@ -469,24 +551,21 @@
             const etaBadge = document.getElementById('eta-badge');
             const etaGlow = document.getElementById('eta-glow');
 
-            if (eta >= 1) {
-                etaDisplay.className = "text-4xl font-black mb-2 text-emerald-400";
-                etaBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full inline-block bg-emerald-500/20 text-emerald-400 uppercase tracking-wider";
-                etaBadge.innerText = "STABLE: SEVERANCE";
-                etaGlow.style.backgroundColor = "rgba(16, 185, 129, 0.2)";
-                document.getElementById('opt-kinematic').innerText = `Kinetic energy exceeds work scale. Severance at ${isFinite(vcrit) ? vcrit.toFixed(2) : '∞'} m/s.`;
-            } else {
-                etaDisplay.className = "text-4xl font-black mb-2 text-red-400";
-                etaBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full inline-block bg-red-500/20 text-red-400 uppercase tracking-wider";
-                etaBadge.innerText = "CRITICAL: FAILURE";
-                etaGlow.style.backgroundColor = "rgba(239, 68, 68, 0.2)";
-                let deficitText = isFinite(vcrit) ? `Increase velocity by ${(vcrit - velocity).toFixed(2)} m/s.` : "Zero recovery prevents severance.";
-                document.getElementById('opt-kinematic').innerText = `Deficit detected. ${deficitText}`;
-            }
+            const cls = "text-[9px] font-bold px-3 py-1 rounded-full inline-block uppercase tracking-wider ";
+            let state, col, glow, msg;
+            if (PiE < 1)               { state = 'Π_E < 1: severance impossible'; col = 'red';   glow = 'rgba(239, 68, 68, 0.2)';  msg = `Kinetic energy is below the work scale, so no value of kY can give η ≥ 1. Necessary speed ${vnec.toFixed(2)} m/s.`; }
+            else if (eta < 1)          { state = 'η < 1: no severance predicted'; col = 'red';   glow = 'rgba(239, 68, 68, 0.2)';  msg = isFinite(vcrit) ? `Critical speed ${vcrit.toFixed(2)} m/s; the speed is ${(vcrit - velocity).toFixed(2)} m/s short.` : 'Zero recovery prevents severance.'; }
+            else if (eta < NOISE_MARGIN) { state = '1 ≤ η < 1.16: inside input-noise margin'; col = 'amber'; glow = 'rgba(245, 158, 11, 0.2)'; msg = 'η ≥ 1, but within the 1.16 input-noise margin. Not distinguishable from η < 1.'; }
+            else                       { state = 'η ≥ 1.16: severance predicted'; col = 'emerald'; glow = 'rgba(16, 185, 129, 0.2)'; msg = 'η ≥ 1 is necessary, not sufficient. kY is bracketed, not calibrated.'; }
+            etaDisplay.className = "text-4xl font-black mb-2 text-" + col + "-400";
+            etaBadge.className = cls + "bg-" + col + "-500/20 text-" + col + "-400";
+            etaBadge.innerText = state;
+            etaGlow.style.backgroundColor = glow;
+            document.getElementById('opt-kinematic').innerText = msg;
 
             document.getElementById('opt-geometric').innerText = phi > 1.5 
-                ? "High Impedance (Φ) detected. Check wedge/friction terms."
-                : "Geometric efficiency optimized for shear-plane propagation.";
+                ? "High impedance (Φ). The refinement is proposed and not validated."
+                : (usePhi || !isNaN(overridePhi)) ? "Φ applied (proposed refinement, not validated in the manuscript)." : "Φ = 1: the validated criterion.";
 
             document.getElementById('tool').style.transform = `translateX(0px)`;
             document.getElementById('woodTop').className = "wood-part w-full h-1/2 bg-orange-900/30 border-l-4 border-t-2 border-orange-700/50 rounded-tr-lg flex items-end justify-center overflow-hidden";
@@ -529,16 +608,16 @@
 
             setTimeout(() => {
                 const statusOverlay = document.getElementById('statusOverlay');
-                if (eta >= 1) {
+                if (eta >= NOISE_MARGIN) {
                     document.getElementById('woodTop').classList.add('split-top');
                     document.getElementById('woodBottom').classList.add('split-bottom');
                     document.getElementById('splitLine').style.opacity = "1";
                     document.getElementById('splitLine').style.height = "60px";
-                    statusOverlay.innerText = "SEPARATION ACHIEVED";
+                    statusOverlay.innerText = "MODEL PREDICTS SEVERANCE";
                     statusOverlay.className = "absolute bottom-6 px-4 py-1.5 rounded-full font-bold text-[10px] scale-100 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 backdrop-blur-md";
                 } else {
                     tool.style.transform = `translateX(${targetPos - 10}px)`;
-                    statusOverlay.innerText = "INSUFFICIENT ENERGY";
+                    statusOverlay.innerText = (eta >= 1 ? "INSIDE NOISE MARGIN" : "NO SEVERANCE PREDICTED");
                     statusOverlay.className = "absolute bottom-6 px-4 py-1.5 rounded-full font-bold text-[10px] scale-100 bg-red-500/20 text-red-400 border border-red-500/50 backdrop-blur-md";
                 }
                 runBtn.disabled = false;
@@ -548,7 +627,11 @@
         function exportData() {
             const data = {
                 Timestamp: new Date().toISOString(),
-                Software_Version: "v4.1 PRO",
+                Software_Version: "v4.2 PRO",
+                Impedance_Phi_applied: document.getElementById('res-phi').innerText,
+                Pi_E: document.getElementById('res-pie').innerText,
+                NecessarySpeed_ms: document.getElementById('res-vnec').innerText,
+                SetpointSpeed_eta1p20_ms: document.getElementById('res-vset').innerText,
                 RecoveryFactor_ky: document.getElementById('ky-slider').value,
                 Mass_kg: document.getElementById('mass').value,
                 Velocity_ms: document.getElementById('velocity').value,
@@ -572,7 +655,7 @@
             const link = document.createElement("a");
             const url = URL.createObjectURL(blob);
             link.setAttribute("href", url);
-            link.setAttribute("download", `UDCF_v4.1_Precision_Export_${new Date().getTime()}.csv`);
+            link.setAttribute("download", `UDCF_v4.2_Export_${new Date().getTime()}.csv`);
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
@@ -580,25 +663,15 @@
         }
 
         function resetInputs() {
-            document.getElementById('ky-slider').value = 0.950;
-            document.getElementById('ky-num').value = 0.950;
-            document.getElementById('mass').value = 1.5;
-            document.getElementById('velocity').value = 2.5;
-            document.getElementById('thickness').value = 5;
-            document.getElementById('unit-d').value = 'mm';
-            document.getElementById('contactLength').value = 20;
-            document.getElementById('unit-le').value = 'mm';
-            document.getElementById('toughness').value = 12000000;
             document.getElementById('wedgeAngle').value = 20;
             document.getElementById('friction').value = 0.2;
-            document.getElementById('overridePhi').value = "";
-            document.getElementById('overrideArea').value = "";
-            update(true);
+            selSc.value = '5';   // scenario A2 (Table 2), the default view
+            applyScenario();
         }
 
         window.onload = () => {
             initChart();
-            update(true);
+            resetInputs();
         };
     </script>
 </body>
