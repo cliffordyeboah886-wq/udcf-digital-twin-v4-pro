@@ -1,6 +1,7 @@
 # UDCF Digital Twin v4.2 PRO
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25797241.svg)](https://doi.org/10.5281/zenodo.25797241)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0000--9001--2643-brightgreen)](https://orcid.org/0009-0000-9001-2643)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <!-- After publishing v4.2 on Zenodo, replace the DOI above with the new DOI (or the concept DOI). -->
@@ -62,8 +63,8 @@ Version 4.2 was tested in a simulated browser. With Φ off, the seven measured s
 
 ## Related software
 
-- UDCF Profiler: https://doi.org/10.5281/zenodo.25172645
-- UDCF IPCR Digital Twin: https://doi.org/10.5281/zenodo.24947743
+- UDCF Profiler: https://doi.org/10.5281/zenodo.25796217
+- UDCF IPCR Digital Twin: https://doi.org/10.5281/zenodo.25839510
 
 ## Citation
 
