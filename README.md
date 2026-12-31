@@ -1,6 +1,6 @@
 # UDCF Digital Twin v4.2 PRO
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885545.svg)](https://doi.org/10.5281/zenodo.24885545)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25797241.svg)](https://doi.org/10.5281/zenodo.25797241)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <!-- After publishing v4.2 on Zenodo, replace the DOI above with the new DOI (or the concept DOI). -->
