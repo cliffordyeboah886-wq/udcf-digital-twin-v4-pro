@@ -5,7 +5,7 @@ title: "UDCF Digital Twin v4.2 PRO"
 abstract: "Single-file browser calculator with an illustrative animation for the Unified Dimensionless Cutting Framework (UDCF), with an optional impedance refinement that is not part of the validation."
 version: "4.2"
 date-released: 2026-12-31
-doi: 210.5281/zenodo.25797241
+doi: https://doi.org/10.5281/zenodo.25797241
 authors:
   - family-names: "Yeboah"
     given-names: "Clifford"
