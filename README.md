@@ -1,10 +1,9 @@
-# UDCF Digital Twin v4.2 PRO
+# UDCF Digital Twin v4.2.1 PRO
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25797241.svg)](https://doi.org/10.5281/zenodo.25797241)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0000--9001--2643-brightgreen)](https://orcid.org/0009-0000-9001-2643)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885545.svg)](https://doi.org/10.5281/zenodo.24885545)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-<!-- After publishing v4.2 on Zenodo, replace the DOI above with the new DOI (or the concept DOI). -->
+<!-- After publishing v4.2.1 on Zenodo, replace the DOI above with the new DOI (or the concept DOI). -->
 
 A single-file browser calculator and illustrative animation for the Unified Dimensionless Cutting Framework (UDCF). It is the most detailed of the three UDCF tools: besides the validated separation index it offers an **optional impedance refinement Φ**, which is a proposal and is **not part of the validation** in the manuscript *"Unified Dimensionless Cutting Framework: A Reduced-Order Energy Criterion for Dynamic Material Separation and Real-Time Control"* (under submission).
 
@@ -46,11 +45,15 @@ A table of the SI values used and a CSV export are included.
 
 ## Running the tool
 
-Open `UDCF_DIGITAL_TWIN_v4.2_PRO.html` in a current web browser. The first time, an internet connection is needed to load Tailwind CSS 3.4.16, Chart.js 4.4.7, Lucide 0.469.0, MathJax 3.2.2 and the Inter and JetBrains Mono fonts from public content-delivery networks; the versions are pinned. The calculation runs locally and no data are sent anywhere.
+Open `UDCF_DIGITAL_TWIN_v4.2.1_PRO.html` in a current web browser. The first time, an internet connection is needed to load Tailwind CSS 3.4.16, Chart.js 4.4.7, Lucide 0.469.0, MathJax 3.2.2 and the Inter and JetBrains Mono fonts from public content-delivery networks; the versions are pinned. The calculation runs locally and no data are sent anywhere.
 
 ## Checking the tool
 
 Version 4.2 was tested in a simulated browser. With Φ off, the seven measured scenarios of Table 2 reproduce the tabulated η to four decimal places.
+
+## Changes from v4.2
+
+- The status badge no longer upper-cases symbols (version 4.2 showed "H" for η), and the unit labels (kg, m/s, m, m²) keep their case.
 
 ## Changes from v4.1
 
@@ -63,8 +66,8 @@ Version 4.2 was tested in a simulated browser. With Φ off, the seven measured s
 
 ## Related software
 
-- UDCF Profiler: https://doi.org/10.5281/zenodo.25796217
-- UDCF IPCR Digital Twin: https://doi.org/10.5281/zenodo.25839510
+- UDCF Profiler: https://doi.org/10.5281/zenodo.25172645
+- UDCF IPCR Digital Twin: https://doi.org/10.5281/zenodo.24947743
 
 ## Citation
 
