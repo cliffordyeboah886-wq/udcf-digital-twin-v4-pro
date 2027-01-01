@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "UDCF Digital Twin v4.2 PRO"
+title: "UDCF Digital Twin v4.2.1 PRO"
 abstract: "Single-file browser calculator with an illustrative animation for the Unified Dimensionless Cutting Framework (UDCF), with an optional impedance refinement that is not part of the validation."
-version: "4.2"
-date-released: 2026-12-31
-doi: https://doi.org/10.5281/zenodo.25797241
+version: "4.2.1"
+date-released: 2027-01-01
+doi: 
 authors:
   - family-names: "Yeboah"
     given-names: "Clifford"
     orcid: "https://orcid.org/0009-0000-9001-2643"
     affiliation: "The Yeboah Institute, Mampong-Akuapem, Ghana"
 license: MIT
-repository-code:  https://cliffordyeboah886-wq.github.io/udcf-digital-twin-v4-pro/ 
+repository-code: https://github.com/cliffordyeboah886-wq/udcf-digital-twin-v4-pro
 keywords:
   - separation index
   - dimensionless cutting framework
