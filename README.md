@@ -1,7 +1,8 @@
 # UDCF Digital Twin v4.2.1 PRO
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885545.svg)](https://doi.org/10.5281/zenodo.24885545)
-[![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25883964.svg)](https://doi.org/10.5281/zenodo.25883964)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0000--9001--2643-brightgreen)](https://orcid.org/0009-0000-9001-2643)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <!-- After publishing v4.2.1 on Zenodo, replace the DOI above with the new DOI (or the concept DOI). -->
 
